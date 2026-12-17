@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wikipedia RPG しりとり</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1>⚔️ Wikipedia RPG しりとり ⚔️</h1>
+
+    <div class="status-area">
+      <div class="character player">
+        <h2>あなた（勇者）</h2>
+        <div class="hp-bar-bg"><div id="player-hp-bar" class="hp-bar"></div></div>
+        <p>HP: <span id="player-hp">100</span> / 100</p>
+      </div>
+      <div class="character ai">
+        <h2>AI（魔王ウィキ）</h2>
+        <div class="hp-bar-bg"><div id="ai-hp-bar" class="hp-bar"></div></div>
+        <p>HP: <span id="ai-hp">100</span> / 100</p>
+      </div>
+    </div>
+
+    <div class="turn-info">
+      <p>現在の頭文字：<span id="current-char" class="highlight">し</span></p>
+      <p id="debuff-msg" class="debuff"></p>
+    </div>
+
+    <div id="battle-log" class="battle-log">
+      <p>▶ バトル開始！最初の文字は「<strong>し</strong>」だ！</p>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="word-input" placeholder="ひらがなで単語を入力..." autocomplete="off">
+      <button id="submit-btn">攻撃！</button>
+    </div>
+
+    <div class="rules-box">
+      <h3>📜 バトルの掟（ルール）</h3>
+      <ul>
+        <li><strong>基本ダメージ</strong>：文字数 × 3</li>
+        <li><strong>Wikipediaレア判定</strong>：マイナーな言葉（記事が短い・未登録）は<strong>会心の一撃（1.5倍）</strong>！</li>
+        <li><strong>「あ」から始まる</strong>：回復魔法！自分のHPが <strong>+10</strong> 回復</li>
+        <li><strong>濁音（が・ざ・だ・ば等）を含む</strong>：毒・貫通効果でダメージ <strong>+5</strong></li>
+        <li><strong>頭とお尻が同じ文字（例：るーる）</strong>：カウンタークリティカルでダメージ <strong>2倍</strong>！</li>
+        <li><strong>「ん」で終わる</strong>：自爆して自分に <strong>20ダメージ</strong>（ゲームは続行）</li>
+      </ul>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
