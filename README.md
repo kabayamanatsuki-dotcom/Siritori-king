@@ -1,0 +1,2 @@
+# Siritori-king
+しりとりキングです
